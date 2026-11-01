@@ -124,9 +124,8 @@ def api(
 
 # ── Sections ──────────────────────────────────────────────────────────
 def section_health() -> None:
-    log("\n═══ 1. HEALTH / PING ═══")
+    log("\n═══ 1. HEALTH ═══")
     api("GET", "/api/health", name="GET /api/health")
-    api("GET", "/api/ping", name="GET /api/ping")
     api("GET", "/api/health/email", name="GET /api/health/email")
     api("GET", "/", name="GET /")
 

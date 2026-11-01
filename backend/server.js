@@ -37,8 +37,8 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => res.send("🚀 Travira Backend is Running..."));
-// Lightweight ping for external uptime monitors (UptimeRobot, cron-job.org, etc.)
-app.get("/api/ping", (req, res) => res.json({ success: true, pong: true }));
+// Simple health check (no self-ping / keep-alive — avoids Render free-tier limits)
+app.get("/api/health", (req, res) => res.json({ success: true, status: "ok" }));
 
 // Password reset (also mounted here so they never 404 if the router is stale)
 app.post("/api/users/forgot-password", userController.forgotPassword);
@@ -83,30 +83,7 @@ const startServer = async () => {
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, "0.0.0.0", () => {
       console.log(`🚀 Server running on port ${PORT}`);
-
-      // Self-ping keep-alive: hits /api/ping every 9 minutes so the
-      // process stays active longer on Render (helps during demos/submission).
-      // Set APP_BASE_URL or RENDER_EXTERNAL_URL in Render Environment, e.g.
-      //   APP_BASE_URL=https://travira-app-minor.onrender.com
-      const url = process.env.RENDER_EXTERNAL_URL || process.env.APP_BASE_URL;
-      if (!url) {
-        console.warn("⚠️  Keep-alive skipped: set APP_BASE_URL (or RENDER_EXTERNAL_URL)");
-        return;
-      }
-
-      const pingUrl = `${url.replace(/\/$/, "")}/api/ping`;
-      console.log(`🔄 Keep-alive started → ${pingUrl} every 9 min`);
-
-      setInterval(async () => {
-        try {
-          const res = await fetch(pingUrl);
-          console.log(
-            `✅ Keep-alive ok (ping ${res.status}) at ${new Date().toLocaleTimeString()}`
-          );
-        } catch (e) {
-          console.warn(`❌ Keep-alive failed: ${e.message}`);
-        }
-      }, 9 * 60 * 1000);
+      // No self-ping keep-alive — free Render spins down; clients handle cold-start UX.
     });
   } catch (error) {
     console.error("❌ Failed to start server:", error.message);

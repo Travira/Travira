@@ -11,7 +11,7 @@ import androidx.compose.ui.res.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
-import com.example.travira.R
+import com.example.travira.*
 import com.example.travira.ui.theme.*
 import kotlinx.coroutines.*
 
@@ -39,7 +39,7 @@ private fun SplashScreenPreview() {
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(R.drawable.background),
+                painter = painterResource(R.drawable.world_wonders_wallpaper),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop

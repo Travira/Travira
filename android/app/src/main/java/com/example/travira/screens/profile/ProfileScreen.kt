@@ -21,7 +21,7 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
-import com.example.travira.R
+import com.example.travira.*
 import com.example.travira.auth.*
 import com.example.travira.model.*
 import com.example.travira.remote.*
@@ -191,7 +191,7 @@ fun ProfileScreen(
                 ) {
                     // TRAVEL landmarks cover banner
                     Image(
-                        painter = painterResource(R.drawable.img),
+                        painter = painterResource(R.drawable.profile_travel_cover),
                         contentDescription = "Travel cover",
                         modifier = Modifier
                             .fillMaxWidth()
@@ -226,7 +226,7 @@ fun ProfileScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
-                                painter = painterResource(R.drawable.back),
+                                painter = painterResource(R.drawable.profile_travel_banner),
                                 contentDescription = "Profile avatar",
                                 modifier = Modifier.fillMaxSize(),
                                 contentScale = ContentScale.Crop
@@ -264,94 +264,94 @@ fun ProfileScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
 
+                    Text(
+                        text = displayName,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        color = textPrimary
+                    )
+
+                    if (email.isNotBlank()) {
+                        Spacer(Modifier.height(2.dp))
                         Text(
-                            text = displayName,
-                            fontFamily = FontFamily.Serif,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            color = textPrimary
-                        )
-
-                        if (email.isNotBlank()) {
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                text = email,
-                                fontSize = 12.sp,
-                                color = textSecondary
-                            )
-                        }
-
-                        val roleLabel = when {
-                            !isLoggedIn -> "Guest"
-                            isAdmin -> "Admin"
-                            else -> "User"
-                        }
-
-                        Spacer(Modifier.height(4.dp))
-
-                        Text(
-                            text = roleLabel,
+                            text = email,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (isAdmin) TraviraBlue else textSecondary
+                            color = textSecondary
                         )
+                    }
 
-                        Spacer(Modifier.height(4.dp))
+                    val roleLabel = when {
+                        !isLoggedIn -> "Guest"
+                        isAdmin -> "Admin"
+                        else -> "User"
+                    }
 
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    Spacer(Modifier.height(4.dp))
+
+                    Text(
+                        text = roleLabel,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (isAdmin) TraviraBlue else textSecondary
+                    )
+
+                    Spacer(Modifier.height(4.dp))
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.Explore,
+                            contentDescription = null,
+                            tint = TraviraBlue,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = if (isLoggedIn) {
+                                "Travel Explorer • Level $level"
+                            } else {
+                                "Guest explorer"
+                            },
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = TraviraSecondaryBright
+                        )
+                    }
+
+                    Spacer(Modifier.height(6.dp))
+
+                    Text(
+                        text = bio,
+                        fontSize = 12.sp,
+                        color = textSecondary,
+                        textAlign = TextAlign.Center,
+                        lineHeight = 16.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+
+                    if (!isLoggedIn) {
+                        Spacer(Modifier.height(16.dp))
+
+                        Button(
+                            onClick = onLoginClick,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = TraviraBlue
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
                         ) {
-                            Icon(
-                                Icons.Default.Explore,
-                                contentDescription = null,
-                                tint = TraviraBlue,
-                                modifier = Modifier.size(14.dp)
-                            )
                             Text(
-                                text = if (isLoggedIn) {
-                                    "Travel Explorer • Level $level"
-                                } else {
-                                    "Guest explorer"
-                                },
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = TraviraSecondaryBright
+                                "Login / Sign up",
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp
                             )
                         }
-
-                        Spacer(Modifier.height(6.dp))
-
-                        Text(
-                            text = bio,
-                            fontSize = 12.sp,
-                            color = textSecondary,
-                            textAlign = TextAlign.Center,
-                            lineHeight = 16.sp,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-
-                        if (!isLoggedIn) {
-                            Spacer(Modifier.height(16.dp))
-
-                            Button(
-                                onClick = onLoginClick,
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = TraviraBlue
-                                ),
-                                shape = RoundedCornerShape(14.dp),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(48.dp)
-                            ) {
-                                Text(
-                                    "Login / Sign up",
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 15.sp
-                                )
-                            }
-                        }
+                    }
                     } // end profile info column
                 } // end hero card column
             } // end hero card box

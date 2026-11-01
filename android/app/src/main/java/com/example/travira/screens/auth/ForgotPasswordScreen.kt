@@ -19,7 +19,7 @@ import androidx.compose.ui.text.input.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
-import com.example.travira.R
+import com.example.travira.*
 import com.example.travira.remote.*
 import com.example.travira.ui.theme.*
 import kotlinx.coroutines.*
@@ -57,7 +57,7 @@ fun ForgotPasswordScreen(
         modifier = modifier.fillMaxSize()
     ) {
         Image(
-            painter = painterResource(R.drawable.background),
+            painter = painterResource(R.drawable.world_wonders_wallpaper),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
@@ -149,7 +149,7 @@ fun ForgotPasswordScreen(
                         scope.launch {
                             try {
                                 val reqBody = ForgotPasswordRequest(email.trim())
-                                try {
+                                val res = try {
                                     RetrofitInstance.authApi.forgotPassword(reqBody)
                                 } catch (first: Exception) {
                                     try {

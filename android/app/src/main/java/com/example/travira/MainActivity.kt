@@ -64,6 +64,33 @@ enum class PendingAction {
     NONE, AI_CHAT, WISHLIST
 }
 
+/**
+ * Detects typical Render free-tier cold-start / unreachable failures.
+ * Used so the UI can show "server is waking up" and auto-retry after ~1 min.
+ */
+private fun isLikelyColdStart(e: Throwable?): Boolean {
+    if (e == null) return false
+    if (e is java.net.SocketTimeoutException) return true
+    if (e is java.net.UnknownHostException) return true
+    if (e is java.net.ConnectException) return true
+    if (e is java.io.IOException) {
+        val m = e.message.orEmpty().lowercase()
+        return m.contains("timeout") ||
+            m.contains("failed to connect") ||
+            m.contains("connection reset") ||
+            m.contains("unable to resolve") ||
+            m.contains("network is unreachable")
+    }
+    if (e is retrofit2.HttpException) {
+        return e.code() in listOf(502, 503, 504)
+    }
+    val m = e.message.orEmpty().lowercase()
+    return m.contains("timeout") || m.contains("503") || m.contains("502")
+}
+
+/** Wait time before retrying when the free Render service is spinning up. */
+private const val COLD_START_WAIT_MS = 75_000L
+
 @Composable
 fun TraviraRoot(
     themeMode: String = "system",
@@ -76,15 +103,36 @@ fun TraviraRoot(
     var launchStep by remember { mutableStateOf(0) }
     var prefetchedPlaces by remember { mutableStateOf<List<Place>>(emptyList()) }
     var prefetchError by remember { mutableStateOf<String?>(null) }
+    var prefetchWaking by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
+        // First attempt while splash/intro plays
         try {
             val response = RetrofitInstance.placeApi.getPlaces()
             prefetchedPlaces = response.data
             Log.d("TRAVIRA_API", "PREFETCH PLACES: ${response.data.size}")
+            return@LaunchedEffect
         } catch (e: Exception) {
             Log.e("TRAVIRA_API", "Prefetch error: ${e.message}")
-            prefetchError = ApiErrorHelper.message(e)
+            if (isLikelyColdStart(e)) {
+                prefetchWaking = true
+                prefetchError = null
+                Log.d("TRAVIRA_API", "Cold start detected — waiting ${COLD_START_WAIT_MS / 1000}s then retry")
+                delay(COLD_START_WAIT_MS)
+                try {
+                    val response = RetrofitInstance.placeApi.getPlaces()
+                    prefetchedPlaces = response.data
+                    prefetchWaking = false
+                    Log.d("TRAVIRA_API", "PREFETCH after wake: ${response.data.size}")
+                    return@LaunchedEffect
+                } catch (e2: Exception) {
+                    Log.e("TRAVIRA_API", "Prefetch retry error: ${e2.message}")
+                    prefetchError = ApiErrorHelper.message(e2)
+                    prefetchWaking = false
+                }
+            } else {
+                prefetchError = ApiErrorHelper.message(e)
+            }
         }
     }
 
@@ -95,6 +143,7 @@ fun TraviraRoot(
             tokenManager = tokenManager,
             initialPlaces = prefetchedPlaces,
             initialError = prefetchError,
+            initialServerWaking = prefetchWaking && prefetchedPlaces.isEmpty(),
             themeMode = themeMode,
             onThemeModeChange = onThemeModeChange
         )
@@ -106,6 +155,7 @@ fun TraviraApp(
     tokenManager: TokenManager,
     initialPlaces: List<Place> = emptyList(),
     initialError: String? = null,
+    initialServerWaking: Boolean = false,
     themeMode: String = "system",
     onThemeModeChange: (String) -> Unit = {}
 ) {
@@ -116,6 +166,7 @@ fun TraviraApp(
     var placesList by remember { mutableStateOf(initialPlaces) }
     var isLoading by remember { mutableStateOf(initialPlaces.isEmpty()) }
     var errorMessage by remember { mutableStateOf(initialError) }
+    var isServerWaking by remember { mutableStateOf(initialServerWaking) }
     var refreshTrigger by remember { mutableIntStateOf(0) }
 
     var isLoggedIn by remember { mutableStateOf(tokenManager.isLoggedIn) }
@@ -164,17 +215,39 @@ fun TraviraApp(
     LaunchedEffect(refreshTrigger) {
         if (refreshTrigger == 0 && placesList.isNotEmpty()) {
             isLoading = false
+            isServerWaking = false
             return@LaunchedEffect
         }
         isLoading = true
         errorMessage = null
+        isServerWaking = false
         try {
             val response = RetrofitInstance.placeApi.getPlaces()
             placesList = response.data
+            isServerWaking = false
             Log.d("TRAVIRA_API", "TOTAL PLACES: ${response.data.size}")
         } catch (e: Exception) {
             Log.e("TRAVIRA_API", e.message ?: "API ERROR")
-            errorMessage = ApiErrorHelper.message(e)
+            if (isLikelyColdStart(e) && placesList.isEmpty()) {
+                // Show wake-up UI, wait ~1–1.5 min, then retry once
+                isServerWaking = true
+                errorMessage = null
+                Log.d("TRAVIRA_API", "Cold start — waiting then retrying getPlaces()")
+                delay(COLD_START_WAIT_MS)
+                try {
+                    val response = RetrofitInstance.placeApi.getPlaces()
+                    placesList = response.data
+                    isServerWaking = false
+                    Log.d("TRAVIRA_API", "TOTAL PLACES after wake: ${response.data.size}")
+                } catch (e2: Exception) {
+                    Log.e("TRAVIRA_API", "Retry after wake failed: ${e2.message}")
+                    errorMessage = ApiErrorHelper.message(e2)
+                    isServerWaking = false
+                }
+            } else {
+                errorMessage = ApiErrorHelper.message(e)
+                isServerWaking = false
+            }
         } finally {
             isLoading = false
         }
@@ -368,7 +441,8 @@ fun TraviraApp(
                     0 -> {
                         HomeScreen(
                             places = placesList,
-                            isLoading = isLoading,
+                            isLoading = isLoading || isServerWaking,
+                            isServerWaking = isServerWaking,
                             errorMessage = errorMessage,
                             onPlaceClick = { selectedPlace = it },
                             onRetry = { refreshTrigger++ },

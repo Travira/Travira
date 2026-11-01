@@ -51,6 +51,7 @@ private val TopContentClearance = 96.dp
 fun HomeScreen(
     places: List<Place>,
     isLoading: Boolean,
+    isServerWaking: Boolean = false,
     errorMessage: String? = null,
     onPlaceClick: (Place) -> Unit,
     onRetry: () -> Unit = {},
@@ -157,15 +158,38 @@ fun HomeScreen(
             .background(colors.background)
     ) {
         when {
-            isLoading && places.isEmpty() -> {
+            (isLoading || isServerWaking) && places.isEmpty() -> {
                 Column(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     CircularProgressIndicator(color = BrandBlue)
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(text = "Loading places...", color = Color(0xFF546E7A))
+                    Spacer(modifier = Modifier.height(20.dp))
+                    if (isServerWaking) {
+                        Text(
+                            text = "Server is waking up",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFF0D1B2A),
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Please wait about 1 minute.\nFree hosting needs a moment to start, then places will load automatically.",
+                            fontSize = 14.sp,
+                            color = Color(0xFF546E7A),
+                            textAlign = TextAlign.Center,
+                            lineHeight = 20.sp
+                        )
+                    } else {
+                        Text(
+                            text = "Loading places...",
+                            color = Color(0xFF546E7A)
+                        )
+                    }
                 }
             }
 
