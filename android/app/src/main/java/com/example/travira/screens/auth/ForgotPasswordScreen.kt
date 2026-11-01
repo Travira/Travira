@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
 import com.example.travira.*
+import com.example.travira.R
 import com.example.travira.remote.*
 import com.example.travira.ui.theme.*
 import kotlinx.coroutines.*

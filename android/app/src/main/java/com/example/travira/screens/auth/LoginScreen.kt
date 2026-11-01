@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
 import com.example.travira.*
+import com.example.travira.R
 import com.example.travira.auth.*
 import com.example.travira.remote.*
 import com.example.travira.ui.theme.*
@@ -38,7 +39,7 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit,
     onBack: () -> Unit,
     onForgotPassword: () -> Unit = {},
-    modifier: modifier = Modifier
+    modifier: Modifier = Modifier
 ) {
     var isRegister by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
@@ -359,7 +360,7 @@ fun LoginScreen(
                 color = Color(0xFF546E7A),
                 textAlign = TextAlign.Center,
                 lineHeight = 17.sp
-            }
+            )
 
             Spacer(modifier = Modifier.height(10.dp))
 
