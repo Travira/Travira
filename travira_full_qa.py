@@ -242,7 +242,7 @@ def section_user_features(token: str, place_id: Optional[str]) -> None:
 
 
 def section_chat(token: str) -> None:
-    log("\n═══ AI CHAT ═══")
+    log("\n═══ SI CHAT ═══")
     if not token:
         skip("Chat", "no user token")
         return
@@ -486,7 +486,7 @@ def section_browserstack_ui(
 ) -> None:
     """
     Full UI walkthrough on a real BrowserStack device WITH VIDEO.
-    Mirrors the main QA areas: open app, login, places, profile, AI chat.
+    Mirrors the main QA areas: open app, login, places, profile, SI chat.
     """
     log("\n═══ BROWSERSTACK FULL QA VIDEO ═══")
     log("  Records a real-device video of the whole app QA walkthrough.")
@@ -686,13 +686,13 @@ def section_browserstack_ui(
             pass
         record("BS video: profile area", True)
 
-        # 6) AI Chat
-        pause(2, "AI Chat section")
+        # 6) SI Chat
+        pause(2, "SI Chat section")
         (
-            tap_text("AI", "AI tab", 4)
+            tap_text("SI", "SI tab", 4)
             or tap_text("Chat", "Chat tab", 4)
             or tap_desc("Chat", "Chat tab", 4)
-            or tap_desc("AI", "AI tab", 4)
+            or tap_desc("SI", "SI tab", 4)
         )
         pause(3, "Chat screen open")
         # Try type a travel question
@@ -700,11 +700,11 @@ def section_browserstack_ui(
             type_into_focused("Best food in Surat?")
             pause(1)
             tap_text("Send", "Send message", 8) or tap_desc("Send", "Send", 8)
-            pause(6, "Waiting for AI reply")
-            record("BS video: AI chat message", True)
+            pause(6, "Waiting for SI reply")
+            record("BS video: SI chat message", True)
         else:
             # Still show chat screen on video
-            record("BS video: AI chat screen", True, "input not focused (screen shown)")
+            record("BS video: SI chat screen", True, "input not focused (screen shown)")
 
         # 7) Return home
         tap_text("Home", "Back to Home", 3)

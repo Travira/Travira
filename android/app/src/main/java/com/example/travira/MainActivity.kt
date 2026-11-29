@@ -14,7 +14,7 @@ import com.example.travira.auth.*
 import com.example.travira.components.*
 import com.example.travira.model.*
 import com.example.travira.remote.*
-import com.example.travira.screens.ai.*
+import com.example.travira.screens.si.*
 import com.example.travira.screens.auth.*
 import com.example.travira.screens.home.*
 import com.example.travira.screens.places.*
@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
 
 /** What the user was trying to do before being sent to login */
 enum class PendingAction {
-    NONE, AI_CHAT
+    NONE, SI_CHAT
 }
 
 /**
@@ -254,7 +254,7 @@ fun TraviraApp(
     fun requireAuth(action: PendingAction) {
         if (tokenManager.isLoggedIn) {
             when (action) {
-                PendingAction.AI_CHAT -> selectedIndex = 1
+                PendingAction.SI_CHAT -> selectedIndex = 1
                 else -> {}
             }
         } else {
@@ -267,7 +267,7 @@ fun TraviraApp(
         isLoggedIn = true
         showLogin = false
         when (pendingAction) {
-            PendingAction.AI_CHAT -> selectedIndex = 1
+            PendingAction.SI_CHAT -> selectedIndex = 1
             else -> {}
         }
         pendingAction = PendingAction.NONE
@@ -456,20 +456,20 @@ fun TraviraApp(
                     1 -> {
                         if (!tokenManager.isLoggedIn) {
                             LaunchedEffect(Unit) {
-                                requireAuth(PendingAction.AI_CHAT)
+                                requireAuth(PendingAction.SI_CHAT)
                                 selectedIndex = 0
                             }
                             Box(
                                 modifier = Modifier.fillMaxSize(),
                                 contentAlignment = Alignment.Center
                             ) {
-                                androidx.compose.material3.Text("Login required for Travira AI")
+                                androidx.compose.material3.Text("Login required for Travira SI")
                             }
                         } else {
-                            AIChatScreen(
+                            SIChatScreen(
                                 tokenManager = tokenManager,
                                 onRequireLogin = {
-                                    requireAuth(PendingAction.AI_CHAT)
+                                    requireAuth(PendingAction.SI_CHAT)
                                     selectedIndex = 0
                                 },
                                 modifier = Modifier.fillMaxSize()
@@ -530,7 +530,7 @@ fun TraviraApp(
                             refreshTrigger++
                         }
                         if (index == 1 && !tokenManager.isLoggedIn) {
-                            requireAuth(PendingAction.AI_CHAT)
+                            requireAuth(PendingAction.SI_CHAT)
                             return@TraviraBottomBar
                         }
                         selectedIndex = index

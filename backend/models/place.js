@@ -76,7 +76,7 @@ const placeSchema = new mongoose.Schema({
   },
 
   /**
-   * Sample / AI base visitor number. Never overwritten by user mark/unmark.
+   * Sample / SI base visitor number. Never overwritten by user mark/unmark.
    * Displayed visitorsCount = baseVisitorsCount + real User.visitedPlaces count.
    */
   baseVisitorsCount: {
@@ -85,7 +85,7 @@ const placeSchema = new mongoose.Schema({
   },
 
   /**
-   * Sample / AI base review count. Displayed ratingsCount =
+   * Sample / SI base review count. Displayed ratingsCount =
    * baseRatingsCount + place.ratings.length
    */
   baseRatingsCount: {

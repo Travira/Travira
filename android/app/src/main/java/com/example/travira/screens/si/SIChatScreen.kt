@@ -1,4 +1,4 @@
-package com.example.travira.screens.ai
+package com.example.travira.screens.si
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -42,7 +42,7 @@ private val SuggestedPrompts = listOf(
 )
 
 @Composable
-fun AIChatScreen(
+fun SIChatScreen(
     tokenManager: TokenManager,
     onRequireLogin: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -50,7 +50,7 @@ fun AIChatScreen(
     val scope = rememberCoroutineScope()
     val welcome = UiMessage(
         id = "welcome",
-        text = "Hello! I’m Travira AI — your travel guide. Ask about destinations, itineraries, culture, food, or packing tips.",
+        text = "Hello! I’m Travira SI — your travel guide. Ask about destinations, itineraries, culture, food, or packing tips.",
         isUser = false
     )
     val messages = remember { mutableStateListOf(welcome) }
@@ -169,7 +169,7 @@ fun AIChatScreen(
             Spacer(Modifier.size(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    "Travira AI Assistant",
+                    "Travira SI Assistant",
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
                     color = if (isDark) Color.White else TextPrimary
@@ -284,7 +284,7 @@ fun AIChatScreen(
                     .weight(1f)
                     .heightIn(min = 48.dp),
                 placeholder = {
-                    Text("Ask Travira AI…", color = TextSecondary, fontSize = 14.sp)
+                    Text("Ask Travira SI…", color = TextSecondary, fontSize = 14.sp)
                 },
                 shape = RoundedCornerShape(24.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -398,12 +398,12 @@ private fun Color.luminance(): Float {
 }
 
 
-@Preview(showBackground = true, name = "AI Chat", showSystemUi = true)
+@Preview(showBackground = true, name = "SI Chat", showSystemUi = true)
 @Composable
-private fun AIChatScreenPreview() {
+private fun SIChatScreenPreview() {
     val context = androidx.compose.ui.platform.LocalContext.current
     TraviraTheme {
-        AIChatScreen(
+        SIChatScreen(
             tokenManager = com.example.travira.auth.TokenManager(context),
             onRequireLogin = {}
         )

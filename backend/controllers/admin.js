@@ -18,7 +18,7 @@ const PLACE_UPDATE_FIELDS = [
   "country",
   "location",
   "imageUrl",
-  // Sample / AI stats (base numbers users build on top of)
+  // Sample / SI stats (base numbers users build on top of)
   "baseVisitorsCount",
   "baseRatingsCount",
   "visitorsCount",
@@ -92,7 +92,7 @@ exports.updateAnyPlace = async (req, res) => {
       if (req.body[key] !== undefined) updates[key] = req.body[key];
     }
 
-    // Keep base + displayed in sync when admin/AI sets sample visitor numbers
+    // Keep base + displayed in sync when admin/SI sets sample visitor numbers
     if (updates.visitorsCount != null && updates.baseVisitorsCount == null) {
       const n = Number(updates.visitorsCount);
       if (Number.isFinite(n) && n >= 0) {
@@ -176,7 +176,7 @@ exports.adminAddPlace = async (req, res) => {
       if (req.body[key] !== undefined) payload[key] = req.body[key];
     }
 
-    // Sample/AI numbers become the permanent base; live users add on top.
+    // Sample/SI numbers become the permanent base; live users add on top.
     if (payload.visitorsCount != null && payload.baseVisitorsCount == null) {
       const n = Number(payload.visitorsCount);
       if (Number.isFinite(n) && n >= 0) {

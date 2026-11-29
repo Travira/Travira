@@ -2,8 +2,8 @@
  * Place controller — public feed, wishlist, ratings.
  * Place create/edit/delete is admin-only (see controllers/admin.js).
  *
- * visitorsCount = baseVisitorsCount (sample/AI) + real users who marked visited
- * ratingsCount  = baseRatingsCount (sample/AI) + place.ratings.length
+ * visitorsCount = baseVisitorsCount (sample/SI) + real users who marked visited
+ * ratingsCount  = baseRatingsCount (sample/SI) + place.ratings.length
  * averageRating = real average if any ratings, else seed averageRating
  */
 const Place = require("../models/place");

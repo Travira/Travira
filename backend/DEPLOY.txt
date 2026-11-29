@@ -31,7 +31,7 @@ Other env:
   OPENROUTER_API_KEY, OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free
   APP_BASE_URL=https://travira-app-minor.onrender.com
 
-AI chatbot uses the OpenRouter Chat Completions API. Set OPENROUTER_API_KEY
+SI chatbot uses the OpenRouter Chat Completions API. Set OPENROUTER_API_KEY
 in the Render Environment and optionally select a model with OPENROUTER_MODEL.
 
 Start: npm start

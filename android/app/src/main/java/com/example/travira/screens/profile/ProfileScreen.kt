@@ -47,7 +47,7 @@ fun ProfileScreen(
     val displayName = if (isLoggedIn) (user?.name?.ifBlank { "Traveler" } ?: "Traveler") else "Guest"
     val email = if (isLoggedIn) (user?.email.orEmpty()) else ""
     val bio = if (!isLoggedIn) {
-        "Browsing as guest. Login to save wishlist & use AI."
+        "Browsing as guest. Login to save wishlist & use SI."
     } else {
         "Explore smarter. Discover deeper. Travel with confidence."
     }

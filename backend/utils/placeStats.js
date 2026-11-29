@@ -5,7 +5,7 @@
  * ratingsCount  (displayed) = baseRatingsCount  + place.ratings.length
  * averageRating             = real average if any ratings exist, else seed averageRating
  *
- * base* fields are set from AI/sample data and never overwritten by user toggles.
+ * base* fields are set from SI/sample data and never overwritten by user toggles.
  * Legacy docs without base*: first sync recovers base from stored visitorsCount − real.
  */
 const mongoose = require("mongoose");

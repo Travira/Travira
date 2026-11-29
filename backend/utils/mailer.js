@@ -459,7 +459,7 @@ function welcomeHtml(name) {
   <div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#f0f6fc;border-radius:16px">
     <h1 style="color:#1565C0;margin:0 0 8px">Welcome to Travira ✈️</h1>
     <p style="color:#0D1B2A;font-size:16px">Hi ${escapeHtml(name)},</p>
-    <p style="color:#546E7A;line-height:1.5">Your account is ready. Discover places, save a wishlist, mark visits, and chat with Travira AI.</p>
+    <p style="color:#546E7A;line-height:1.5">Your account is ready. Discover places, save a wishlist, mark visits, and chat with Travira SI.</p>
     <p style="color:#78909C;font-size:13px;margin-top:24px">If you did not create this account, ignore this email.</p>
   </div>`;
 }

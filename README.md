@@ -1,6 +1,6 @@
 # 🌍 Travira
 
-Travira is an AI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with an OpenRouter-powered travel assistant. Admins manage places and users via the app and browser tools.
+Travira is an SI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with an OpenRouter-powered travel assistant. Admins manage places and users via the app and browser tools.
 
 **Live backend:** [https://travira-app-minor.onrender.com](https://travira-app-minor.onrender.com)
 
@@ -34,11 +34,11 @@ These pages are served from the backend (`backend/public/`) on the same host as 
 ### App (Android)
 
 * **Authentication** — Register, login, JWT access + refresh tokens, forgot/reset password  
-* **Places feed** — Browse destinations (sample/AI + user-contributed) with images and details  
+* **Places feed** — Browse destinations (sample/SI + user-contributed) with images and details
 * **Visited places** — Mark / unmark visited; counts use **sample base + real users**  
 * **Reviews & ratings** — Rate 1–5 with optional feedback; counts use **sample base + real reviews**  
 * **Wishlist** — Save places for later  
-* **AI travel chatbot** — OpenRouter (travel tips, culture, itinerary ideas)
+* **SI travel chatbot** — OpenRouter (travel tips, culture, itinerary ideas)
 * **Profile** — Edit profile, visited list, contributions  
 * **Admin (in-app)** — Add / edit places (file upload or image URL → Cloudinary)
 
@@ -77,18 +77,18 @@ These pages are served from the backend (`backend/public/`) on the same host as 
 2. **Home / Places** → Browse list from `GET /api/place`  
 3. **Place detail** → Wishlist, **Mark visited**, **Rate**  
 4. **Profile** → Wishlist, Visited, Edit profile  
-5. **AI Chat** → `POST /api/chat` (auth required)  
+5. **SI Chat** → `POST /api/chat` (auth required)
 6. **Forgot password** → email link → `/reset-password.html?token=…`  
 
 ### 2. Visitor & review counts (important)
 
-Displayed numbers are **not** only live app users. Sample/AI places keep a permanent base:
+Displayed numbers are **not** only live app users. Sample/SI places keep a permanent base:
 
 | Field | Meaning |
 |-------|---------|
-| `baseVisitorsCount` | Sample/AI visitor number (never overwritten by mark/unmark) |
+| `baseVisitorsCount` | Sample/SI visitor number (never overwritten by mark/unmark) |
 | `visitorsCount` (API) | **baseVisitorsCount +** real users who marked visited |
-| `baseRatingsCount` | Sample/AI review count |
+| `baseRatingsCount` | Sample/SI review count |
 | `ratingsCount` (API) | **baseRatingsCount +** length of `place.ratings[]` |
 | `averageRating` | Real average if any user ratings exist; otherwise seed average |
 
@@ -157,7 +157,7 @@ Password reset    →  POST /api/users/forgot-password
 | POST | `/api/place/:id/rating` | Yes | Submit/update rating |
 | POST | `/api/admin/places` | Admin | Create place |
 | POST | `/api/admin-bootstrap/register` | Mongo password | Create admin |
-| POST | `/api/chat` | Yes | AI travel message |
+| POST | `/api/chat` | Yes | SI travel message |
 
 ---
 
@@ -195,7 +195,7 @@ Everything the project uses, end to end.
 | **nodemailer** | SMTP path (optional; blocked on Render free) |
 | **Native `fetch`** | OpenRouter, Cloudinary, Brevo / SendGrid / Resend HTTPS APIs |
 
-### AI
+### SI
 
 | Tool | Role |
 |------|------|
@@ -266,7 +266,7 @@ Travira-APP-Minor/
 │       │   ├── retrofitInstance.kt
 │       │   └── …
 │       ├── screens/
-│       │   ├── ai/                       # OpenRouter chat
+│       │   ├── si/                       # OpenRouter chat
 │       │   ├── auth/                     # Login, register, forgot password
 │       │   ├── home/
 │       │   ├── places/                   # Feed, detail, Add/Edit place (admin)
@@ -349,7 +349,7 @@ See `backend/DEPLOY.txt`. Render free blocks outbound SMTP — prefer **Brevo** 
 
 ## 🎯 Project goal
 
-Travira aims to be a practical travel companion: discover places, learn from community and sample data, track what you’ve visited, and get AI help for planning — with a simple admin path to grow the destination catalog.
+Travira aims to be a practical travel companion: discover places, learn from community and sample data, track what you’ve visited, and get SI help for planning — with a simple admin path to grow the destination catalog.
 
 ---
 

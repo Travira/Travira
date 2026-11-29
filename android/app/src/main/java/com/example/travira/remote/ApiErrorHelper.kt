@@ -58,7 +58,7 @@ object ApiErrorHelper {
             404 -> bodyMsg
                 ?: "API route not found (404). Server may be restarting — retry shortly."
             502, 503 -> bodyMsg
-                ?: "Server or AI service is unavailable. Check OPENROUTER_API_KEY on Render and retry."
+                ?: "Server or SI service is unavailable. Check OPENROUTER_API_KEY on Render and retry."
             500 -> bodyMsg ?: "Server error. Please try again later."
             else -> bodyMsg ?: "Request failed (HTTP $code)."
         }

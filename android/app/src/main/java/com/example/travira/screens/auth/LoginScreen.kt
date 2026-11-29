@@ -354,7 +354,7 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Browse as a guest anytime.\nLogin unlocks wishlist, visited places & AI chat.",
+                text = "Browse as a guest anytime.\nLogin unlocks wishlist, visited places & SI chat.",
                 fontSize = 12.sp,
                 color = Color(0xFF546E7A),
                 textAlign = TextAlign.Center,
@@ -424,4 +424,3 @@ private fun LoginScreenPreview() {
         )
     }
 }
-
