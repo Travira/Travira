@@ -2,7 +2,6 @@ package com.example.travira
 
 import android.os.*
 import android.util.*
-import android.view.*
 import androidx.activity.*
 import androidx.activity.compose.*
 import androidx.compose.foundation.layout.*
@@ -30,12 +29,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.decorView.systemUiVisibility =
-            (
-                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                            or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                            or View.SYSTEM_UI_FLAG_FULLSCREEN
-                    )
+        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+        insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        insetsController.hide(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.navigationBars())
 
         setContent {
             val tokenManager = remember { TokenManager(this) }
@@ -48,9 +44,9 @@ class MainActivity : ComponentActivity() {
             TraviraTheme(darkTheme = darkTheme) {
                 TraviraRoot(
                     themeMode = themeMode,
-                    onThemeModeChange = {
-                        themeMode = it
-                        tokenManager.themeMode = it
+                    onThemeModeChange = { mode ->
+                        themeMode = mode
+                        tokenManager.themeMode = mode
                     }
                 )
             }
@@ -61,7 +57,7 @@ class MainActivity : ComponentActivity() {
 
 /** What the user was trying to do before being sent to login */
 enum class PendingAction {
-    NONE, AI_CHAT, WISHLIST
+    NONE, AI_CHAT
 }
 
 /**
@@ -70,9 +66,13 @@ enum class PendingAction {
  */
 private fun isLikelyColdStart(e: Throwable?): Boolean {
     if (e == null) return false
-    if (e is java.net.SocketTimeoutException) return true
-    if (e is java.net.UnknownHostException) return true
-    if (e is java.net.ConnectException) return true
+    if (e is java.net.SocketTimeoutException ||
+        e is java.net.UnknownHostException ||
+        e is java.net.ConnectException
+    ) return true
+    if (e is retrofit2.HttpException) {
+        return e.code() in listOf(502, 503, 504)
+    }
     if (e is java.io.IOException) {
         val m = e.message.orEmpty().lowercase()
         return m.contains("timeout") ||
@@ -80,9 +80,6 @@ private fun isLikelyColdStart(e: Throwable?): Boolean {
             m.contains("connection reset") ||
             m.contains("unable to resolve") ||
             m.contains("network is unreachable")
-    }
-    if (e is retrofit2.HttpException) {
-        return e.code() in listOf(502, 503, 504)
     }
     val m = e.message.orEmpty().lowercase()
     return m.contains("timeout") || m.contains("503") || m.contains("502")
@@ -100,7 +97,7 @@ fun TraviraRoot(
     val tokenManager = remember { TokenManager(context) }
 
     // 0 = logo splash, 1 = intro video, 2 = main app
-    var launchStep by remember { mutableStateOf(0) }
+    var launchStep by remember { mutableIntStateOf(0) }
     var prefetchedPlaces by remember { mutableStateOf<List<Place>>(emptyList()) }
     var prefetchError by remember { mutableStateOf<String?>(null) }
     var prefetchWaking by remember { mutableStateOf(false) }
@@ -191,6 +188,7 @@ fun TraviraApp(
                 val res = RetrofitInstance.authApi.getCurrentUser("Bearer $token")
                 currentUser = res.user
             } catch (e: Exception) {
+                Log.e("TRAVIRA_AUTH", "Get current user error: ${e.message}")
                 val rt = tokenManager.refreshToken
                 if (!rt.isNullOrBlank()) {
                     try {

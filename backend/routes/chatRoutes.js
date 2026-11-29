@@ -1,6 +1,6 @@
 /**
  * Chat routes — mounted at /api/chat
- * POST /  → travel chatbot (Gemini 3.8 Flash → 3.5 Flash-Lite)
+ * POST /  → OpenAI travel chatbot
  * Requires login (authMiddleware)
  */
 const express = require("express");

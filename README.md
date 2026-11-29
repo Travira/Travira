@@ -1,6 +1,6 @@
 # 🌍 Travira
 
-Travira is an AI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with a Gemini-powered travel assistant. Admins manage places and users via the app and browser tools.
+Travira is an AI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with an OpenAI-powered travel assistant. Admins manage places and users via the app and browser tools.
 
 **Live backend:** [https://travira-app-minor.onrender.com](https://travira-app-minor.onrender.com)
 
@@ -17,7 +17,7 @@ These pages are served from the backend (`backend/public/`) on the same host as 
 | **Admin login / place uploader** | [https://travira-app-minor.onrender.com/admin.html](https://travira-app-minor.onrender.com/admin.html) | Sign in as admin; add places via **file upload** or **image URL** (both → Cloudinary → MongoDB) |
 | **Admin registration** | [https://travira-app-minor.onrender.com/admin-register.html](https://travira-app-minor.onrender.com/admin-register.html) | Create a new admin account after verifying the **MongoDB connection password** |
 | **Reset password** | [https://travira-app-minor.onrender.com/reset-password.html](https://travira-app-minor.onrender.com/reset-password.html) | Set a new password from the email reset link (`?token=…`) |
-| **API health** | [https://travira-app-minor.onrender.com/api/health](https://travira-app-minor.onrender.com/api/health) | Service status, Mongo/JWT/Gemini/email config flags |
+| **API health** | [https://travira-app-minor.onrender.com/api/health](https://travira-app-minor.onrender.com/api/health) | Service status |
 | **API ping** | [https://travira-app-minor.onrender.com/api/ping](https://travira-app-minor.onrender.com/api/ping) | Keep-alive / uptime check |
 
 **Local equivalents** (when the backend runs on your machine):
@@ -38,7 +38,7 @@ These pages are served from the backend (`backend/public/`) on the same host as 
 * **Visited places** — Mark / unmark visited; counts use **sample base + real users**  
 * **Reviews & ratings** — Rate 1–5 with optional feedback; counts use **sample base + real reviews**  
 * **Wishlist** — Save places for later  
-* **AI travel chatbot** — Gemini (travel tips, culture, itinerary ideas)  
+* **AI travel chatbot** — OpenAI (travel tips, culture, itinerary ideas)
 * **Profile** — Edit profile, visited list, contributions  
 * **Admin (in-app)** — Add / edit places (file upload or image URL → Cloudinary)
 
@@ -61,7 +61,7 @@ These pages are served from the backend (`backend/public/`) on the same host as 
                      ┌───────────────────────────────┼───────────────────┐
                      │                               │                   │
                      ▼                               ▼                   ▼
-              MongoDB Atlas                    Gemini API          Cloudinary
+              MongoDB Atlas                    OpenAI API          Cloudinary
               (users, places)                  (chat)              (images)
                      │
                      ▼
@@ -142,7 +142,7 @@ Password reset    →  POST /api/users/forgot-password
 | Users | `/api/users` | Auth, profile, visited |
 | Admin | `/api/admin` | Places & users (JWT + admin) |
 | Admin bootstrap | `/api/admin-bootstrap/register` | Public; gated by MongoDB password |
-| Chat | `/api/chat` | Gemini travel chatbot (auth) |
+| Chat | `/api/chat` | OpenAI travel chatbot (auth) |
 | Health | `/api/health`, `/api/ping` | Status / keep-alive |
 
 ### Useful endpoints
@@ -193,16 +193,15 @@ Everything the project uses, end to end.
 | **dotenv** | Environment config |
 | **cors** | Cross-origin for app + web tools |
 | **nodemailer** | SMTP path (optional; blocked on Render free) |
-| **Native `fetch`** | Gemini, Cloudinary, Brevo / SendGrid / Resend HTTPS APIs |
+| **Native `fetch`** | OpenAI, Cloudinary, Brevo / SendGrid / Resend HTTPS APIs |
 
 ### AI
 
 | Tool | Role |
 |------|------|
-| **Google Gemini API** | Travel chatbot |
-| **Primary model** | `gemini-3.8-flash` |
-| **Fallback model** | `gemini-3.5-flash-lite` |
-| Env | `GEMINI_API_KEY` (required), optional `GEMINI_MODEL` |
+| **OpenAI API** | Travel chatbot |
+| **Default model** | `gpt-4o-mini` |
+| Env | `OPENAI_API_KEY` (required), optional `OPENAI_MODEL` |
 
 ### Images
 
@@ -267,7 +266,7 @@ Travira-APP-Minor/
 │       │   ├── retrofitInstance.kt
 │       │   └── …
 │       ├── screens/
-│       │   ├── ai/                       # Gemini chat
+│       │   ├── ai/                       # OpenAI chat
 │       │   ├── auth/                     # Login, register, forgot password
 │       │   ├── home/
 │       │   ├── places/                   # Feed, detail, Add/Edit place (admin)
@@ -285,7 +284,7 @@ Travira-APP-Minor/
     │   └── reset-password.html
     ├── controllers/
     │   ├── admin.js                      # Places/users + bootstrapRegisterAdmin
-    │   ├── chat.js                       # Gemini 3.8 Flash → 3.5 Flash-Lite fallback
+    │   ├── chat.js                       # OpenAI travel chatbot
     │   ├── place.js                      # Feed, wishlist, rating
     │   └── user.js                       # Auth, visited, profile
     ├── middleware/
@@ -318,7 +317,8 @@ npm install
 # MONGODB_URI=mongodb+srv://user:PASSWORD@cluster/...
 # JWT_SECRET=...
 # JWT_REFRESH_SECRET=...
-# GEMINI_API_KEY=...
+# OPENAI_API_KEY=...
+# OPENAI_MODEL=gpt-4o-mini
 # APP_BASE_URL=http://localhost:5000
 # Optional: CLOUDINARY_CLOUD_NAME=...  CLOUDINARY_UPLOAD_PRESET=...
 # Optional: BREVO_API_KEY=...  EMAIL_FROM=Travira <you@gmail.com>

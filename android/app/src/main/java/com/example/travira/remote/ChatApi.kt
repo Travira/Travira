@@ -3,7 +3,7 @@ package com.example.travira.remote
 import retrofit2.http.*
 
 // Chat API: POST api/chat (requires Bearer token).
-// Backend uses Gemini 3.8 Flash with 3.5 Flash-Lite fallback.
+// The backend selects the OpenAI model; API credentials stay server-side.
 
 data class ChatHistoryTurn(
     val role: String, // "user" | "model"

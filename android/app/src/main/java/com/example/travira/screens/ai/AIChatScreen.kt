@@ -50,7 +50,7 @@ fun AIChatScreen(
     val scope = rememberCoroutineScope()
     val welcome = UiMessage(
         id = "welcome",
-        text = "Hello! I’m Travira AI — your Gemini travel guide. Ask about destinations, itineraries, culture, food, or packing tips.",
+        text = "Hello! I’m Travira AI — your travel guide. Ask about destinations, itineraries, culture, food, or packing tips.",
         isUser = false
     )
     val messages = remember { mutableStateListOf(welcome) }
@@ -115,8 +115,8 @@ fun AIChatScreen(
                 messages.add(
                     UiMessage(
                         id = "a-${System.currentTimeMillis()}",
-                        text = if (failed && reply.contains("GEMINI", ignoreCase = true)) {
-                            "Chatbot is not configured on the server. Set GEMINI_API_KEY in Render environment variables."
+                        text = if (failed && reply.contains("OPENAI_API_KEY", ignoreCase = true)) {
+                            "Chatbot is not configured on the server. Set OPENAI_API_KEY in Render environment variables."
                         } else reply,
                         isUser = false,
                         isError = failed
@@ -183,7 +183,7 @@ fun AIChatScreen(
                     )
                     Spacer(Modifier.size(4.dp))
                     Text(
-                        "Gemini · Travel companion",
+                        "AI · Travel companion",
                         color = TextSecondary,
                         fontSize = 12.sp
                     )
@@ -409,4 +409,3 @@ private fun AIChatScreenPreview() {
         )
     }
 }
-

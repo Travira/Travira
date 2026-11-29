@@ -4,7 +4,7 @@
  *   /api/place, /api/places  → places feed, wishlist, ratings
  *   /api/users               → auth, profile, visited
  *   /api/admin               → admin places & users
- *   /api/chat                → Gemini travel chatbot
+ *   /api/chat                → OpenAI travel chatbot
  */
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
