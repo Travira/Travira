@@ -1,6 +1,6 @@
 /**
  * Chat routes — mounted at /api/chat
- * POST /  → OpenAI travel chatbot
+ * POST /  → OpenRouter travel chatbot
  * Requires login (authMiddleware)
  */
 const express = require("express");

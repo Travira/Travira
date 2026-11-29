@@ -1,13 +1,13 @@
 {
   "name": "travira-backend",
   "version": "1.1.0",
-  "description": "Travira API — places, auth, OpenAI chat, email, password reset",
+  "description": "Travira API — places, auth, OpenRouter chat, email, password reset",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
-  "keywords": ["travira", "express", "mongodb", "openai"],
+  "keywords": ["travira", "express", "mongodb", "openrouter"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",

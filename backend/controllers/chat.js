@@ -1,12 +1,12 @@
 /**
- * Travira travel chatbot — OpenAI Chat Completions API.
+ * Travira travel chatbot — OpenRouter Chat Completions API.
  *
  * Env:
- *   OPENAI_API_KEY (required)
- *   OPENAI_MODEL   (optional; default gpt-4o-mini)
+ *   OPENROUTER_API_KEY (required)
+ *   OPENROUTER_MODEL   (optional; default nvidia/nemotron-3.5-super-vl:free)
  */
 
-const DEFAULT_MODEL = "gpt-4o-mini";
+const DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free";
 
 const TRAVEL_SYSTEM = `You are Travira AI, a friendly expert travel assistant inside the Travira app.
 
@@ -24,12 +24,13 @@ function isRetryable(status) {
   return status === 429 || status >= 500;
 }
 
-async function callOpenAI(apiKey, model, messages) {
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
+async function callOpenRouter(apiKey, model, messages) {
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-Title": "Travira"
     },
     body: JSON.stringify({
       model,
@@ -50,12 +51,12 @@ async function callOpenAI(apiKey, model, messages) {
  */
 exports.chat = async (req, res) => {
   try {
-    const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
+    const apiKey = String(process.env.OPENROUTER_API_KEY || "").trim();
     if (!apiKey) {
       return res.status(503).json({
         success: false,
         message:
-          "Travel chatbot is not configured. Set OPENAI_API_KEY in Render Environment, then redeploy."
+          "Travel chatbot is not configured. Set OPENROUTER_API_KEY in Render Environment, then redeploy."
       });
     }
 
@@ -85,16 +86,17 @@ exports.chat = async (req, res) => {
     }
     messages.push({ role: "user", content: userText });
 
-    const model = String(process.env.OPENAI_MODEL || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
-    let lastErr = "OpenAI request failed";
+    const model =
+      String(process.env.OPENROUTER_MODEL || DEFAULT_MODEL).trim() || DEFAULT_MODEL;
+    let lastErr = "OpenRouter request failed";
 
     for (let attempt = 1; attempt <= 2; attempt++) {
-      const { response, data } = await callOpenAI(apiKey, model, messages);
+      const { response, data } = await callOpenRouter(apiKey, model, messages);
       if (!response.ok) {
         lastErr =
           data?.error?.message ||
-          `OpenAI request failed (${response.status})`;
-        console.error("OpenAI error:", model, attempt, lastErr);
+          `OpenRouter request failed (${response.status})`;
+        console.error("OpenRouter error:", model, attempt, lastErr);
 
         if (isRetryable(response.status) && attempt === 1) {
           await new Promise((resolve) => setTimeout(resolve, 800));
@@ -104,7 +106,7 @@ exports.chat = async (req, res) => {
         return res.status(502).json({
           success: false,
           message: isRetryable(response.status)
-            ? "OpenAI is temporarily unavailable or rate-limited. Please try again shortly."
+            ? "OpenRouter is temporarily unavailable or rate-limited. Please try again shortly."
             : lastErr
         });
       }

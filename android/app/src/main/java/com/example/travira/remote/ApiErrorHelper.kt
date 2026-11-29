@@ -30,7 +30,7 @@ object ApiErrorHelper {
                         m.contains("Unauthorized", ignoreCase = true) ->
                         "Session expired. Please log in again."
                     m.contains("503", ignoreCase = true) ->
-                        "Travel chatbot is not configured on the server yet (missing OPENAI_API_KEY)."
+                        "Travel chatbot is not configured on the server yet (missing OPENROUTER_API_KEY)."
                     m.isNotBlank() -> m
                     else -> "Something went wrong. Please try again."
                 }
@@ -58,7 +58,7 @@ object ApiErrorHelper {
             404 -> bodyMsg
                 ?: "API route not found (404). Server may be restarting — retry shortly."
             502, 503 -> bodyMsg
-                ?: "Server or AI service is unavailable. Check OPENAI_API_KEY on Render and retry."
+                ?: "Server or AI service is unavailable. Check OPENROUTER_API_KEY on Render and retry."
             500 -> bodyMsg ?: "Server error. Please try again later."
             else -> bodyMsg ?: "Request failed (HTTP $code)."
         }

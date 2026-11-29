@@ -3,7 +3,7 @@ package com.example.travira.remote
 import retrofit2.http.*
 
 // Chat API: POST api/chat (requires Bearer token).
-// The backend selects the OpenAI model; API credentials stay server-side.
+// The backend selects the OpenRouter model; API credentials stay server-side.
 
 data class ChatHistoryTurn(
     val role: String, // "user" | "model"

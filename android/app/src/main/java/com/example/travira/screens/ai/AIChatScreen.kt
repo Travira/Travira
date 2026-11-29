@@ -115,8 +115,8 @@ fun AIChatScreen(
                 messages.add(
                     UiMessage(
                         id = "a-${System.currentTimeMillis()}",
-                        text = if (failed && reply.contains("OPENAI_API_KEY", ignoreCase = true)) {
-                            "Chatbot is not configured on the server. Set OPENAI_API_KEY in Render environment variables."
+                        text = if (failed && reply.contains("OPENROUTER_API_KEY", ignoreCase = true)) {
+                            "Chatbot is not configured on the server. Set OPENROUTER_API_KEY in Render environment variables."
                         } else reply,
                         isUser = false,
                         isError = failed
@@ -183,7 +183,7 @@ fun AIChatScreen(
                     )
                     Spacer(Modifier.size(4.dp))
                     Text(
-                        "AI · Travel companion",
+                        "OpenRouter · Travel companion",
                         color = TextSecondary,
                         fontSize = 12.sp
                     )

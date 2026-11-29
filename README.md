@@ -1,6 +1,6 @@
 # 🌍 Travira
 
-Travira is an AI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with an OpenAI-powered travel assistant. Admins manage places and users via the app and browser tools.
+Travira is an AI-powered **Android travel app** with a **Node.js + MongoDB backend**. Users discover destinations, mark places as visited, leave reviews, manage a wishlist, and chat with an OpenRouter-powered travel assistant. Admins manage places and users via the app and browser tools.
 
 **Live backend:** [https://travira-app-minor.onrender.com](https://travira-app-minor.onrender.com)
 
@@ -38,7 +38,7 @@ These pages are served from the backend (`backend/public/`) on the same host as 
 * **Visited places** — Mark / unmark visited; counts use **sample base + real users**  
 * **Reviews & ratings** — Rate 1–5 with optional feedback; counts use **sample base + real reviews**  
 * **Wishlist** — Save places for later  
-* **AI travel chatbot** — OpenAI (travel tips, culture, itinerary ideas)
+* **AI travel chatbot** — OpenRouter (travel tips, culture, itinerary ideas)
 * **Profile** — Edit profile, visited list, contributions  
 * **Admin (in-app)** — Add / edit places (file upload or image URL → Cloudinary)
 
@@ -61,7 +61,7 @@ These pages are served from the backend (`backend/public/`) on the same host as 
                      ┌───────────────────────────────┼───────────────────┐
                      │                               │                   │
                      ▼                               ▼                   ▼
-              MongoDB Atlas                    OpenAI API          Cloudinary
+              MongoDB Atlas                    OpenRouter API      Cloudinary
               (users, places)                  (chat)              (images)
                      │
                      ▼
@@ -142,7 +142,7 @@ Password reset    →  POST /api/users/forgot-password
 | Users | `/api/users` | Auth, profile, visited |
 | Admin | `/api/admin` | Places & users (JWT + admin) |
 | Admin bootstrap | `/api/admin-bootstrap/register` | Public; gated by MongoDB password |
-| Chat | `/api/chat` | OpenAI travel chatbot (auth) |
+| Chat | `/api/chat` | OpenRouter travel chatbot (auth) |
 | Health | `/api/health`, `/api/ping` | Status / keep-alive |
 
 ### Useful endpoints
@@ -193,15 +193,15 @@ Everything the project uses, end to end.
 | **dotenv** | Environment config |
 | **cors** | Cross-origin for app + web tools |
 | **nodemailer** | SMTP path (optional; blocked on Render free) |
-| **Native `fetch`** | OpenAI, Cloudinary, Brevo / SendGrid / Resend HTTPS APIs |
+| **Native `fetch`** | OpenRouter, Cloudinary, Brevo / SendGrid / Resend HTTPS APIs |
 
 ### AI
 
 | Tool | Role |
 |------|------|
-| **OpenAI API** | Travel chatbot |
-| **Default model** | `gpt-4o-mini` |
-| Env | `OPENAI_API_KEY` (required), optional `OPENAI_MODEL` |
+| **OpenRouter API** | Travel chatbot |
+| **Default model** | `nvidia/nemotron-3.5-super-vl:free` |
+| Env | `OPENROUTER_API_KEY` (required), optional `OPENROUTER_MODEL` |
 
 ### Images
 
@@ -266,7 +266,7 @@ Travira-APP-Minor/
 │       │   ├── retrofitInstance.kt
 │       │   └── …
 │       ├── screens/
-│       │   ├── ai/                       # OpenAI chat
+│       │   ├── ai/                       # OpenRouter chat
 │       │   ├── auth/                     # Login, register, forgot password
 │       │   ├── home/
 │       │   ├── places/                   # Feed, detail, Add/Edit place (admin)
@@ -284,7 +284,7 @@ Travira-APP-Minor/
     │   └── reset-password.html
     ├── controllers/
     │   ├── admin.js                      # Places/users + bootstrapRegisterAdmin
-    │   ├── chat.js                       # OpenAI travel chatbot
+    │   ├── chat.js                       # OpenRouter travel chatbot
     │   ├── place.js                      # Feed, wishlist, rating
     │   └── user.js                       # Auth, visited, profile
     ├── middleware/
@@ -317,8 +317,8 @@ npm install
 # MONGODB_URI=mongodb+srv://user:PASSWORD@cluster/...
 # JWT_SECRET=...
 # JWT_REFRESH_SECRET=...
-# OPENAI_API_KEY=...
-# OPENAI_MODEL=gpt-4o-mini
+# OPENROUTER_API_KEY=...
+# OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free
 # APP_BASE_URL=http://localhost:5000
 # Optional: CLOUDINARY_CLOUD_NAME=...  CLOUDINARY_UPLOAD_PRESET=...
 # Optional: BREVO_API_KEY=...  EMAIL_FROM=Travira <you@gmail.com>
