@@ -23,7 +23,6 @@ import androidx.compose.ui.text.input.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
-import com.example.travira.*
 import com.example.travira.R
 import com.example.travira.auth.*
 import com.example.travira.remote.*

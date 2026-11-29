@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.tooling.preview.*
 import androidx.compose.ui.unit.*
-import com.example.travira.*
 import com.example.travira.R
 import com.example.travira.auth.*
 import com.example.travira.model.*
@@ -192,7 +191,7 @@ fun ProfileScreen(
                 ) {
                     // TRAVEL landmarks cover banner
                     Image(
-                        painter = painterResource(R.drawable.profile_travel_cover),
+                        painter = painterResource(R.drawable.img),
                         contentDescription = "Travel cover",
                         modifier = Modifier
                             .fillMaxWidth()
@@ -526,7 +525,28 @@ fun ProfileScreen(
 //                )
 //            }
 
-            Spacer(Modifier.height(12.dp))
+            if (isAdmin) {
+                SectionHeader(
+                    title = "Admin Panel",
+                    caption = "Management",
+                    textPrimary = textPrimary,
+                    textTertiary = textTertiary
+                )
+                ProfileSectionCard(cardBg = cardBg, outline = outline) {
+                    ProfileRow(
+                        icon = Icons.Default.AddLocation,
+                        iconTint = TraviraBlue,
+                        iconBg = surfaceLow,
+                        title = "Add New Destination",
+                        subtitle = "Create a new place listing",
+                        textPrimary = textPrimary,
+                        textSecondary = textSecondary,
+                        onClick = onAdminClick
+                    )
+                }
+
+                Spacer(Modifier.height(12.dp))
+            }
 
             // Preferences — Appearance only
             SectionHeader(

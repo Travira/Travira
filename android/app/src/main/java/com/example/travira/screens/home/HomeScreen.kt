@@ -290,7 +290,7 @@ fun HomeScreen(
                                         color = colors.onBackground.copy(alpha = 0.55f)
                                     )
                                     Text(
-                                        text = "$greetName?",
+                                        text = "$greetName",
                                         fontSize = 24.sp,
                                         fontWeight = FontWeight.Bold,
                                         fontFamily = FontFamily.Serif,
